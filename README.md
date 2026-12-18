@@ -1,342 +1,155 @@
-﻿# ScreenGuard AI
-
-
-
+# 🛡️ ScreenGuard AI
 ### AI-Powered Sensitive Information Detection and Risk Assessment System
 
+ScreenGuard AI is a Python-based security application that identifies potentially exposed sensitive information in text, evaluates security risks, and automatically masks detected values to help prevent accidental information disclosure.
 
+## 🎯 Project Objective
 
-## 1. Overview
+People may accidentally expose personal information, passwords, API keys, and other confidential data while sharing text, documents, or messages.
 
+ScreenGuard AI provides a simple interface to identify common sensitive information, assess its risk level, and generate a protected version of the submitted text.
 
+## ✨ Key Features
 
-ScreenGuard AI is a machine-learning-based application that detects potentially sensitive information in text before it is shared.
+- **Email Detection:** Identifies email addresses.
+- **Phone Detection:** Detects phone numbers, including common Indian formats.
+- **Credential Detection:** Identifies password assignments, API keys, and supported token patterns.
+- **Machine Learning Classification:** Uses Logistic Regression with TF-IDF features and Random Forest for model comparison.
+- **Risk Assessment:** Assigns risk levels based on detected information.
+- **Automatic Masking:** Replaces detected sensitive values with `[MASKED]`.
+- **Scan History:** Maintains session-based activity records without storing original input text or detected values.
+- **CSV Export:** Allows users to download scan history.
+- **Model Evaluation:** Displays accuracy, precision, recall, F1-score, and evaluation charts.
 
+## 🧰 Technologies Used
 
-
-It identifies email addresses, phone numbers, passwords, API keys and other credential patterns using Regular Expressions (Regex) and Machine Learning.
-
-
-
-The system assigns risk levels and generates a masked preview to help users review exposed information.
-
-
-
-## 2. Features
-
-
-
-\- Detect multiple sensitive items in one input.
-
-\- Regex-based detection with exact text positions.
-
-\- Machine Learning classification using TF-IDF.
-
-\- Logistic Regression and Random Forest model comparison.
-
-\- Risk assessment.
-
-\- Automatic masking of detected information.
-
-\- Download masked text.
-
-\- Session-based scan history.
-
-\- Model evaluation charts.
-
-\- Automated testing using Pytest.
-
-
-
-## 3. Technologies Used
-
-
-
-\- Python
-
-\- Pandas
-
-\- Scikit-learn
-
-\- Regular Expressions
-
-\- Streamlit
-
-\- Matplotlib
-
-\- Joblib
-
-\- Pytest
-
-
-
-## 4. System Workflow
-
-
-
-1\. User enters text into the application.
-
-2\. Regex searches for known sensitive patterns.
-
-3\. Machine Learning classifies the input when Regex finds no match.
-
-4\. The risk engine assigns a risk level.
-
-5\. Sensitive information is masked.
-
-6\. The application displays the scan results.
-
-
-
-## 5. Machine Learning
-
-
-
-Two classification models are implemented:
-
-
-
-\- Logistic Regression â€“ Primary prediction model.
-
-\- Random Forest â€“ Comparison model.
-
-
-
-TF-IDF converts text into numerical features.
-
-
-
-The current synthetic dataset contains 200 examples across four categories:
-
-
-
-| Category | Examples |
-
-|---|---:|
-
-| Email | 50 |
-
-| Phone | 50 |
-
-| Credential | 50 |
-
-| Non-sensitive | 50 |
-
-
-
-The dataset is divided into 80% training and 20% testing.
-
-
-
-## 6. Risk Assessment
-
-
-
-| Category | Risk |
-
+| Technology | Purpose |
 |---|---|
+| Python | Core programming |
+| Streamlit | Web application interface |
+| Scikit-learn | Machine learning |
+| TF-IDF | Text feature extraction |
+| Pandas | Dataset processing |
+| NumPy | Numerical operations |
+| Regular Expressions | Pattern-based detection |
+| Matplotlib | Evaluation visualizations |
+| Pytest | Automated testing |
+| Joblib | Model persistence |
 
-| Non-sensitive | Low |
+## 🏗️ System Workflow
 
-| Email | Medium |
+1. User enters text into the application.
+2. The detector checks for supported sensitive information patterns.
+3. Machine learning classification is used as a fallback when regex detection finds no match.
+4. The risk engine determines the risk level.
+5. Sensitive values are masked automatically.
+6. The application displays the findings and protected text.
+7. Scan metadata is stored in session history.
 
-| Phone | High |
+## 🤖 Machine Learning Models
 
-| Credential | Critical |
+**Logistic Regression**
+- Primary classification model.
+- Uses TF-IDF text features.
 
+**Random Forest**
+- Comparison classification model.
+- Evaluated using the same group-based dataset split.
 
+### Evaluation Results
 
-These are configurable project-level risk rules.
+| Metric | Logistic Regression | Random Forest |
+|---|---:|---:|
+| Accuracy | 100% | 100% |
+| Precision | 100% | 100% |
+| Recall | 100% | 100% |
+| F1 Score | 100% | 100% |
 
+*Important: These are results from a synthetic, group-based test dataset. They do not establish real-world detection accuracy.*
 
+## 📊 Dataset Information
 
-## 7. Project Structure
+The project uses a generated dataset containing 800 examples.
 
+| Category | Records |
+|---|---:|
+| Email | 200 |
+| Phone | 200 |
+| Credential | 200 |
+| Non-sensitive | 200 |
+| **Total** | **800** |
 
+## ⚙️ Installation and Execution
 
-```text
-
-ScreenGuard-AI/
-
-â”œâ”€â”€ app.py
-
-â”œâ”€â”€ dataset\_generator.py
-
-â”œâ”€â”€ train\_model.py
-
-â”œâ”€â”€ evaluate\_models.py
-
-â”œâ”€â”€ detector.py
-
-â”œâ”€â”€ risk\_engine.py
-
-â”œâ”€â”€ requirements.txt
-
-â”œâ”€â”€ README.md
-
-â”œâ”€â”€ .gitignore
-
-â”œâ”€â”€ data/
-
-â”œâ”€â”€ models/
-
-â”œâ”€â”€ evaluation/
-
-â””â”€â”€ tests/
-
-&#x20;   â””â”€â”€ test\_detector.py
-
-```
-
-
-
-## 8. Installation
-
-
-
-Clone the repository:
-
-
+### 1. Clone the repository
 
 ```bash
-
-git clone https://github.com/YOUR\_USERNAME/ScreenGuard-AI.git
-
+git clone https://github.com/preethi-0203/ScreenGuard-AI.git
 cd ScreenGuard-AI
-
 ```
 
+### 2. Create a virtual environment
 
-
-Create and activate a virtual environment:
-
-
-
-```powershell
-
+```bash
 python -m venv venv
-
-.\\venv\\Scripts\\Activate.ps1
-
 ```
 
+### 3. Activate the environment
 
-
-Install dependencies:
-
-
+Windows PowerShell:
 
 ```powershell
+.\venv\Scripts\Activate.ps1
+```
 
+### 4. Install dependencies
+
+```bash
 pip install -r requirements.txt
-
 ```
 
+### 5. Run the application
 
-
-## 9. Run the Application
-
-
-
-Generate the dataset:
-
-
-
-```powershell
-
-python dataset\_generator.py
-
-```
-
-
-
-Train the models:
-
-
-
-```powershell
-
-python train\_model.py
-
-```
-
-
-
-Generate evaluation charts:
-
-
-
-```powershell
-
-python evaluate\_models.py
-
-```
-
-
-
-Start the application:
-
-
-
-```powershell
-
+```bash
 python -m streamlit run app.py
-
 ```
 
+The application will open in your browser.
 
+## 🧪 Run Automated Tests
 
-## 10. Run Tests
-
-
-
-```powershell
-
+```bash
 python -m pytest tests/ -v
-
 ```
 
+Current test result: **22 tests passed**.
 
+## ⚠️ Security Limitations
 
-## 11. Limitations
+- Detection is limited to supported patterns and formats.
+- False positives and false negatives are possible.
+- Machine learning evaluation currently uses synthetic data.
+- The application scans pasted text only.
+- It does not monitor or block live screen sharing.
+- Risk scores are application-defined estimates.
+- Scan history is session-based and is not permanent storage.
 
+## 🚀 Future Enhancements
 
+- Screenshot-based sensitive information detection.
+- OCR-based text extraction.
+- Support for additional credential and secret formats.
+- Improved evaluation using realistic, safely anonymized datasets.
+- More advanced privacy-preserving security features.
 
-\- The current dataset is small and synthetic.
+## 👩‍💻 Developer
 
-\- High synthetic test accuracy does not guarantee real-world performance.
+**Preethi C M**
 
-\- Regex may miss unfamiliar credential formats.
+B.Tech – Artificial Intelligence and Machine Learning
 
-\- Machine Learning can produce false positives and false negatives.
+Sri Shakthi Institute of Engineering and Technology
 
-\- Phone detection currently uses a simple 10-digit pattern.
+## 📄 License
 
-\- The application scans pasted text; it does not block live screen sharing.
-
-
-
-## 12. Future Enhancements
-
-
-
-\- Screenshot text extraction using OCR.
-
-\- Automatic screenshot blurring.
-
-\- Live screen monitoring.
-
-\- Meeting platform integration.
-
-\- Larger and more diverse evaluation datasets.
-
-
-
-## 13. Project Goal
-
-
-
-To help users identify and review sensitive information before sharing text or screen content.
-
-
-
+This project is developed for educational and portfolio purposes.
